@@ -450,7 +450,15 @@
       if (!grid || typeof PRODUCTS === 'undefined') return;
 
       const wishlistIds = getWishlistIds();
-      const savedProducts = PRODUCTS.filter(item => wishlistIds.includes(item.id));
+      const savedProducts = [];
+      const seenIds = new Set();
+      wishlistIds.forEach(id => {
+        const item = PRODUCTS.find(p => p.id === id || (p.aliasIds && p.aliasIds.includes(id)));
+        if (item && !seenIds.has(item.id)) {
+          seenIds.add(item.id);
+          savedProducts.push(item);
+        }
+      });
 
       if (savedProducts.length === 0) {
         if (resultsBar) resultsBar.style.display = 'none';

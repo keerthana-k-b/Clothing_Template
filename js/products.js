@@ -1,28 +1,10 @@
-/**
- * Your Brand — Master Product & Collection Catalog
- * Contains all product and photography data grouped by category slugs:
- * ethnic-wear, western-wear, occasion-wear, festive-collection, casual-wear, new-arrivals, artisanal-craft, signature-series
- */
-
-const CATEGORIES = [
-  { slug: 'all', name: 'All Collections', desc: 'Complete contemporary fashion & ready-to-wear apparel' },
-  { slug: 'ethnic-wear', name: 'Ethnic Wear', desc: 'Handcrafted traditional silhouettes & festive weaves' },
-  { slug: 'western-wear', name: 'Western Wear', desc: 'Tailored separates, dresses & modern silhouettes' },
-  { slug: 'occasion-wear', name: 'Occasion Wear', desc: 'Statement ensembles & celebratory evening wear' },
-  { slug: 'festive-collection', name: 'Festive Collection', desc: 'Rich textures, festive palettes & artisanal craft' },
-  { slug: 'casual-wear', name: 'Casual Wear', desc: 'Everyday luxury, breathable coordinates & essentials' },
-  { slug: 'new-arrivals', name: 'New Arrivals', desc: 'Fresh seasonal drops & contemporary edits' },
-  { slug: 'artisanal-craft', name: 'Artisanal Craft', desc: 'Hand embroidery, intricate needlework & weaves' },
-  { slug: 'signature-series', name: 'Signature Series', desc: 'Exclusive house archives & tailored capsule pieces' }
-];
-
 const PRODUCTS = [
   {
     "id": "prod-01",
     "name": "Kaveri Ivory & Crimson Kanjivaram Silk Saree",
     "category": "ethnic-wear",
     "categoryName": "Ethnic Wear",
-    "price": "\u20b918,500",
+    "price": "₹21,500",
     "badge": "Best Seller",
     "images": [
       "assets/images/product-01.webp",
@@ -36,15 +18,16 @@ const PRODUCTS = [
       "Self-woven brocade patterns across the ivory drape",
       "Includes matching red blouse fabric with gold zari sleeve border",
       "Coordinated blouse fabric and styling guidance available on request",
-      "Estimated crafting & delivery timeframe: 2\u20133 weeks"
-    ]
+      "Estimated crafting & delivery timeframe: 2–3 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-02",
     "name": "Gulshan Embroidered Organza Stole",
     "category": "artisanal-craft",
     "categoryName": "Artisanal Craft",
-    "price": "\u20b922,000",
+    "price": "₹1,899",
     "badge": "Editorial Pick",
     "images": [
       "assets/images/product-02.webp",
@@ -58,7 +41,10 @@ const PRODUCTS = [
       "All-over gold foil botanical accents across bodice and skirt",
       "Includes matching straight-cut trousers and bordered dupatta",
       "Custom sleeve length options available for festive orders",
-      "Estimated crafting timeframe: 2\u20133 weeks"
+      "Estimated crafting timeframe: 2–3 weeks"
+    ],
+    "aliasIds": [
+      "prod-bs-6"
     ]
   },
   {
@@ -66,7 +52,7 @@ const PRODUCTS = [
     "name": "Niloufer Royal Blue Embroidered Lehenga",
     "category": "occasion-wear",
     "categoryName": "Occasion Wear",
-    "price": "\u20b919,500",
+    "price": "₹22,500",
     "badge": "Heirloom",
     "images": [
       "assets/images/product-03.webp",
@@ -80,15 +66,16 @@ const PRODUCTS = [
       "Dense scalloped antique gold brocade across the pallu",
       "Contrasting deep maroon border along the drape edge",
       "Preserved with protective anti-tarnish tissue wrapping",
-      "Estimated crafting timeframe: 2\u20133 weeks"
-    ]
+      "Estimated crafting timeframe: 2–3 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-04",
     "name": "Maya Botanical Floral Tie-Belt Shirt Dress",
     "category": "western-wear",
     "categoryName": "Western Wear",
-    "price": "\u20b921,000",
+    "price": "₹3,499",
     "badge": "Classic Weave",
     "images": [
       "assets/images/product-04.webp",
@@ -103,6 +90,9 @@ const PRODUCTS = [
       "Paired with a full-length micro-pleated skirt and matching stole",
       "Custom neckline and strap adjustments included",
       "Estimated crafting timeframe: 3 weeks"
+    ],
+    "aliasIds": [
+      "prod-ft-5"
     ]
   },
   {
@@ -110,7 +100,7 @@ const PRODUCTS = [
     "name": "Rhea Breton Striped Crop Top & Denim Set",
     "category": "casual-wear",
     "categoryName": "Casual Wear",
-    "price": "\u20b916,500",
+    "price": "₹2,899",
     "badge": "Festive Edit",
     "images": [
       "assets/images/product-05.webp",
@@ -125,6 +115,9 @@ const PRODUCTS = [
       "Breathable inner cotton voile lining for warm-weather wear",
       "Easy customization of tunic length on request",
       "Estimated crafting timeframe: 2 weeks"
+    ],
+    "aliasIds": [
+      "prod-na-6"
     ]
   },
   {
@@ -132,7 +125,7 @@ const PRODUCTS = [
     "name": "Rupali Crimson Brocade Banarasi Saree",
     "category": "festive-collection",
     "categoryName": "Festive Collection",
-    "price": "\u20b924,000",
+    "price": "₹24,000",
     "badge": "New Edition",
     "images": [
       "assets/images/product-06.webp",
@@ -146,7 +139,10 @@ const PRODUCTS = [
       "Rich rust-orange body with subtle tonal self-texture",
       "Includes matching unstitched silk blouse piece",
       "Complimentary fall and edging finish before dispatch",
-      "Estimated crafting timeframe: 2\u20133 weeks"
+      "Estimated crafting timeframe: 2–3 weeks"
+    ],
+    "aliasIds": [
+      "prod-bs-8"
     ]
   },
   {
@@ -154,7 +150,7 @@ const PRODUCTS = [
     "name": "Ananya Crimson & Emerald Architectural Saree",
     "category": "signature-series",
     "categoryName": "Signature Series",
-    "price": "\u20b928,000",
+    "price": "₹19,500",
     "badge": "Contemporary Edit",
     "images": [
       "assets/images/product-07.webp",
@@ -162,13 +158,16 @@ const PRODUCTS = [
     ],
     "description": "House signature statement saree pairing rich crimson silk velvet and fluid emerald green georgette, embellished with handcrafted antique gold zardozi border work and matching embroidered blouse.",
     "fabric": "Silk Micro-Velvet, Flowing Georgette & Antique Zari",
-    "work": "Micro-Velvet Border Appliqu\u00e9 with Hand Zardozi Embroidery",
+    "work": "Micro-Velvet Border Appliqué with Hand Zardozi Embroidery",
     "details": [
       "Cropped boxy silhouette with wide ribbed hem and cuffs",
       "Quarter-zip collar with cognac leather-look zipper pull",
       "Front right utility flap pocket with tonal topstitching",
       "Paired with high-waisted dark olive faux-leather trousers",
-      "Estimated crafting timeframe: 1\u20132 weeks"
+      "Estimated crafting timeframe: 1–2 weeks"
+    ],
+    "aliasIds": [
+      "prod-bs-7"
     ]
   },
   {
@@ -176,7 +175,7 @@ const PRODUCTS = [
     "name": "Panna Emerald Silk Saree with Temple Zari",
     "category": "ethnic-wear",
     "categoryName": "Ethnic Wear",
-    "price": "\u20b918,500",
+    "price": "₹18,500",
     "badge": "Minimalist Grace",
     "images": [
       "assets/images/product-08.webp",
@@ -190,7 +189,10 @@ const PRODUCTS = [
       "Short cuffed sleeves and classic pointed shirt collar",
       "Adjustable matching fabric tie belt to define the waist",
       "Ankle-grazing straight midi cut with side seam pockets",
-      "Estimated crafting timeframe: 1\u20132 weeks"
+      "Estimated crafting timeframe: 1–2 weeks"
+    ],
+    "aliasIds": [
+      "prod-na-7"
     ]
   },
   {
@@ -198,7 +200,7 @@ const PRODUCTS = [
     "name": "Tara White Floral Block-Printed Kurta Set",
     "category": "new-arrivals",
     "categoryName": "New Arrivals",
-    "price": "\u20b921,000",
+    "price": "₹3,899",
     "badge": "Resort Edit",
     "images": [
       "assets/images/product-09.webp",
@@ -212,7 +214,10 @@ const PRODUCTS = [
       "Sleeveless V-neck wrap top with clean asymmetric closure",
       "Relaxed straight-leg trousers with deep side pockets",
       "Ideal for resort getaways, brunches, and warm-weather travel",
-      "Estimated crafting timeframe: 1\u20132 weeks"
+      "Estimated crafting timeframe: 1–2 weeks"
+    ],
+    "aliasIds": [
+      "prod-ft-8"
     ]
   },
   {
@@ -220,7 +225,7 @@ const PRODUCTS = [
     "name": "Gulnar Dusty Rose Floral Tunic Co-ord",
     "category": "casual-wear",
     "categoryName": "Casual Wear",
-    "price": "\u20b919,000",
+    "price": "₹3,299",
     "badge": "Tailored Luxury",
     "images": [
       "assets/images/product-10.webp",
@@ -234,15 +239,16 @@ const PRODUCTS = [
       "Three-quarter sleeves with buttoned cuffs for easy styling",
       "High-waisted wide-leg trousers in matching floral print",
       "Pre-washed for breathable softness and zero shrinkage",
-      "Estimated crafting timeframe: 1\u20132 weeks"
-    ]
+      "Estimated crafting timeframe: 1–2 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-11",
     "name": "Suhani Heritage Bridal Red Silk Saree",
     "category": "ethnic-wear",
     "categoryName": "Ethnic Wear",
-    "price": "\u20b922,500",
+    "price": "₹26,500",
     "badge": "Evening Edit",
     "images": [
       "assets/images/product-11.webp",
@@ -256,15 +262,16 @@ const PRODUCTS = [
       "Voluminous pleated skirt finished with a wide ruffled hem",
       "Botanical gold threadwork ascending from the lower skirt and cuffs",
       "Custom sleeve and neckline styling available to order",
-      "Estimated crafting timeframe: 3\u20134 weeks"
-    ]
+      "Estimated crafting timeframe: 3–4 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-12",
     "name": "Vaishnavi Scarlet Red Kanchipuram Saree",
     "category": "ethnic-wear",
     "categoryName": "Ethnic Wear",
-    "price": "\u20b923,000",
+    "price": "₹27,500",
     "badge": "Daylight Chic",
     "images": [
       "assets/images/product-12.webp",
@@ -278,15 +285,16 @@ const PRODUCTS = [
       "Slit-cuff three-quarter sleeves framed with cream rose motifs",
       "Matching dusty rose straight pants with floral hem border",
       "Pre-shrunk fabric suitable for effortless warm-weather wear",
-      "Estimated crafting timeframe: 1\u20132 weeks"
-    ]
+      "Estimated crafting timeframe: 1–2 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-13",
     "name": "Noorani Ivory Georgette Kundan Lehenga",
     "category": "occasion-wear",
     "categoryName": "Occasion Wear",
-    "price": "\u20b926,000",
+    "price": "₹29,500",
     "badge": "Evening Glow",
     "images": [
       "assets/images/product-13.webp",
@@ -300,15 +308,16 @@ const PRODUCTS = [
       "Multi-panel flared maroon skirt with upper chevron zari work",
       "Elaborate scenic and floral embroidered border panels along the hem",
       "Precision sizing adjusted to individual height and measurements",
-      "Estimated crafting timeframe: 3\u20134 weeks"
-    ]
+      "Estimated crafting timeframe: 3–4 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-14",
     "name": "Paloma Monochrome Leaf-Print Wrap Set",
     "category": "casual-wear",
     "categoryName": "Casual Wear",
-    "price": "\u20b925,000",
+    "price": "₹3,899",
     "badge": "Heritage Classic",
     "images": [
       "assets/images/product-14.webp",
@@ -322,15 +331,16 @@ const PRODUCTS = [
       "Contrasting bright crimson and antique gold temple borders",
       "Includes matching red blouse with pearl-edged zari sleeve cuffs",
       "Authenticated pure silk craftsmanship",
-      "Estimated crafting timeframe: 2\u20133 weeks"
-    ]
+      "Estimated crafting timeframe: 2–3 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-15",
     "name": "Aanya Coral Botanical Tunic",
     "category": "casual-wear",
     "categoryName": "Casual Wear",
-    "price": "\u20b924,000",
+    "price": "₹2,499",
     "badge": "Resort Luxe",
     "images": [
       "assets/images/product-15.webp",
@@ -344,7 +354,10 @@ const PRODUCTS = [
       "Vibrant coral, peach, and cream floral pattern on deep forest green",
       "Coordinating wide-leg ankle-length trousers with elasticated waist",
       "Ideal for daytime gatherings, travel, and resort lounging",
-      "Estimated crafting timeframe: 1\u20132 weeks"
+      "Estimated crafting timeframe: 1–2 weeks"
+    ],
+    "aliasIds": [
+      "prod-na-4"
     ]
   },
   {
@@ -352,7 +365,7 @@ const PRODUCTS = [
     "name": "Sierra Off-Shoulder Smocked Crop Top",
     "category": "western-wear",
     "categoryName": "Western Wear",
-    "price": "\u20b919,500",
+    "price": "₹1,499",
     "badge": "Festive Glow",
     "images": [
       "assets/images/product-16.webp",
@@ -366,15 +379,16 @@ const PRODUCTS = [
       "Wide kimono-style draped sleeves with detailed floral borders",
       "V-neckline trimmed with vertical mirror-like sequin bands",
       "Custom length adjustments available at no extra charge",
-      "Estimated crafting timeframe: 2\u20133 weeks"
-    ]
+      "Estimated crafting timeframe: 2–3 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-17",
     "name": "Isha Black & Ivory Wrap Blouse",
     "category": "casual-wear",
     "categoryName": "Casual Wear",
-    "price": "\u20b927,500",
+    "price": "₹1,799",
     "badge": "Everyday Edit",
     "images": [
       "assets/images/product-17.webp",
@@ -388,7 +402,10 @@ const PRODUCTS = [
       "Ivory rose sketch print placed along cuffs, hem, and trousers",
       "Soft breathable finish crafted for all-day comfort",
       "Includes matching straight-cut cotton trousers",
-      "Estimated crafting timeframe: 1\u20132 weeks"
+      "Estimated crafting timeframe: 1–2 weeks"
+    ],
+    "aliasIds": [
+      "prod-na-9"
     ]
   },
   {
@@ -396,7 +413,7 @@ const PRODUCTS = [
     "name": "Surya Sunshine Yellow & Grey Silk Saree",
     "category": "ethnic-wear",
     "categoryName": "Ethnic Wear",
-    "price": "\u20b924,000",
+    "price": "₹24,500",
     "badge": "Festive Edit",
     "images": [
       "assets/images/product-18.webp",
@@ -410,15 +427,16 @@ const PRODUCTS = [
       "Chevron gold zari waist panel transitioning into diamond motifs",
       "Reinforced structured hemline for grand bridal and festive flare",
       "Includes protective garment storage box",
-      "Estimated crafting timeframe: 3\u20134 weeks"
-    ]
+      "Estimated crafting timeframe: 3–4 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-19",
     "name": "Dakota Smocked Ruffle Top",
     "category": "western-wear",
     "categoryName": "Western Wear",
-    "price": "\u20b929,000",
+    "price": "₹1,699",
     "badge": "Statement Print",
     "images": [
       "assets/images/product-19.webp",
@@ -432,7 +450,10 @@ const PRODUCTS = [
       "Relaxed shirt-collar neckline with pearl button closure",
       "Coordinating wide-leg trousers for effortless two-piece dressing",
       "Tailored with breathable natural cotton finish",
-      "Estimated crafting timeframe: 1\u20132 weeks"
+      "Estimated crafting timeframe: 1–2 weeks"
+    ],
+    "aliasIds": [
+      "prod-bs-9"
     ]
   },
   {
@@ -440,7 +461,7 @@ const PRODUCTS = [
     "name": "Luka Relaxed Crisp White Linen Shirt",
     "category": "casual-wear",
     "categoryName": "Casual Wear",
-    "price": "\u20b922,500",
+    "price": "₹2,299",
     "badge": "Modern Runway",
     "images": [
       "assets/images/product-20.webp",
@@ -455,14 +476,15 @@ const PRODUCTS = [
       "Knife-pleated hemline tier adding fluid movement",
       "Standard sizing with regular comfort fit",
       "Estimated crafting timeframe: 3 weeks"
-    ]
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-21",
     "name": "Chandrika Silver-Grey & Yellow Silk Saree",
     "category": "ethnic-wear",
     "categoryName": "Ethnic Wear",
-    "price": "\u20b920,000",
+    "price": "₹11,500",
     "badge": "Festive Edit",
     "images": [
       "assets/images/product-21.webp",
@@ -476,15 +498,16 @@ const PRODUCTS = [
       "Intricate antique gold zari motifs along the red blouse sleeves",
       "Hand-finished pearl bead edging along the sleeve cuff",
       "Delivery with protective hanging suit bag",
-      "Estimated crafting timeframe: 2\u20133 weeks"
-    ]
+      "Estimated crafting timeframe: 2–3 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-22",
     "name": "Rajwada Maroon Zardozi Chevron Lehenga",
     "category": "occasion-wear",
     "categoryName": "Occasion Wear",
-    "price": "\u20b914,000",
+    "price": "₹36,000",
     "badge": "Daily Luxury",
     "images": [
       "assets/images/product-22.webp",
@@ -498,15 +521,16 @@ const PRODUCTS = [
       "Three-quarter sleeves with subtle side slit cuffs",
       "Straight-fit trousers with matching ivory floral print at ankle",
       "Pre-washed and pre-shrunk for effortless home care",
-      "Estimated crafting timeframe: 1\u20132 weeks"
-    ]
+      "Estimated crafting timeframe: 1–2 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-23",
     "name": "Sunehri Marigold Peplum & Pleated Skirt",
     "category": "festive-collection",
     "categoryName": "Festive Collection",
-    "price": "\u20b917,500",
+    "price": "₹4,299",
     "badge": "Daywear Edit",
     "images": [
       "assets/images/product-23.webp",
@@ -520,7 +544,10 @@ const PRODUCTS = [
       "Relaxed silhouette suitable for brunch, travel, or casual evenings",
       "Detachable matching fabric waist belt for adjustable shaping",
       "Breathable unlined drape with clean inside French seams",
-      "Estimated crafting timeframe: 1\u20132 weeks"
+      "Estimated crafting timeframe: 1–2 weeks"
+    ],
+    "aliasIds": [
+      "prod-ft-3"
     ]
   },
   {
@@ -528,7 +555,7 @@ const PRODUCTS = [
     "name": "Shahana Midnight Teal & Wine Flared Gown",
     "category": "occasion-wear",
     "categoryName": "Occasion Wear",
-    "price": "\u20b916,000",
+    "price": "₹18,500",
     "badge": "Relaxed Tailoring",
     "images": [
       "assets/images/product-24.webp",
@@ -542,7 +569,10 @@ const PRODUCTS = [
       "Versatile shirt-collar tunic with half button placket",
       "Paired with relaxed straight-leg printed trousers",
       "Hand-finished cuffs with genuine mother-of-pearl buttons",
-      "Estimated crafting timeframe: 1\u20132 weeks"
+      "Estimated crafting timeframe: 1–2 weeks"
+    ],
+    "aliasIds": [
+      "prod-na-5"
     ]
   },
   {
@@ -550,7 +580,7 @@ const PRODUCTS = [
     "name": "Kanchana Silver & Gold Weave Silk Saree",
     "category": "artisanal-craft",
     "categoryName": "Artisanal Craft",
-    "price": "\u20b913,500",
+    "price": "₹9,500",
     "badge": "Staff Favorite",
     "images": [
       "assets/images/product-25.webp",
@@ -565,14 +595,15 @@ const PRODUCTS = [
       "Hand-knotted crimson thread tassels along the edges",
       "Pairs effortlessly with solid ivory, red, or emerald kurtas",
       "Estimated crafting timeframe: 2 weeks"
-    ]
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-26",
     "name": "Chandni Ivory Resham Embroidered Choli",
     "category": "occasion-wear",
     "categoryName": "Occasion Wear",
-    "price": "\u20b916,500",
+    "price": "₹2,499",
     "badge": "Seasonal Drop",
     "images": [
       "assets/images/product-26.webp",
@@ -586,7 +617,10 @@ const PRODUCTS = [
       "Mandarin collar tunic with comfortable A-line flare",
       "Includes coordinating straight-cut printed trousers",
       "Comes packaged in a signature fabric keepsake garment bag",
-      "Estimated crafting timeframe: 1\u20132 weeks"
+      "Estimated crafting timeframe: 1–2 weeks"
+    ],
+    "aliasIds": [
+      "prod-na-8"
     ]
   },
   {
@@ -594,7 +628,7 @@ const PRODUCTS = [
     "name": "Sindoor Vermilion Red Banarasi Silk Saree",
     "category": "ethnic-wear",
     "categoryName": "Ethnic Wear",
-    "price": "\u20b917,500",
+    "price": "₹16,500",
     "badge": "Special Edit",
     "images": [
       "assets/images/product-27.webp",
@@ -609,14 +643,15 @@ const PRODUCTS = [
       "Tailored empire bodice transitioning into an expansive flared skirt",
       "Matching embroidered floral border along the hemline",
       "Estimated crafting timeframe: 3 weeks"
-    ]
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-28",
     "name": "Sora Classic White Linen Button-Down",
     "category": "casual-wear",
     "categoryName": "Casual Wear",
-    "price": "\u20b925,000",
+    "price": "₹2,199",
     "badge": "Runway Pick",
     "images": [
       "assets/images/product-28.webp",
@@ -630,7 +665,10 @@ const PRODUCTS = [
       "Matching straight trousers dotted with subtle gold motifs",
       "Flowing magenta dupatta framed with woven gold borders",
       "Customized tailor fitting included with every order",
-      "Estimated crafting timeframe: 2\u20133 weeks"
+      "Estimated crafting timeframe: 2–3 weeks"
+    ],
+    "aliasIds": [
+      "prod-na-1"
     ]
   },
   {
@@ -638,7 +676,7 @@ const PRODUCTS = [
     "name": "Aranya Forest Green Floral Co-ord",
     "category": "casual-wear",
     "categoryName": "Casual Wear",
-    "price": "\u20b912,500",
+    "price": "₹3,199",
     "badge": "Artisanal Embroidery",
     "images": [
       "assets/images/product-29.webp",
@@ -652,15 +690,16 @@ const PRODUCTS = [
       "Dense crimson, periwinkle, and olive embroidery along the border",
       "Finished with hand-tied bright red silk tassels",
       "Pairs seamlessly with plain silk kurtas or evening separates",
-      "Estimated crafting timeframe: 2\u20133 weeks"
-    ]
+      "Estimated crafting timeframe: 2–3 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-30",
     "name": "Mayuri Sunshine & Slate Handloom Saree",
     "category": "ethnic-wear",
     "categoryName": "Ethnic Wear",
-    "price": "\u20b911,000",
+    "price": "₹7,500",
     "badge": "Heritage Brocade",
     "images": [
       "assets/images/product-30.webp",
@@ -675,6 +714,9 @@ const PRODUCTS = [
       "Pure silk drape with lightweight fluidity and luminous sheen",
       "Includes matching unstitched silk blouse fabric",
       "Estimated crafting timeframe: 2 weeks"
+    ],
+    "aliasIds": [
+      "prod-bs-1"
     ]
   },
   {
@@ -682,7 +724,7 @@ const PRODUCTS = [
     "name": "Noor Jahan Antique Gold Royal Lehenga",
     "category": "signature-series",
     "categoryName": "Signature Series",
-    "price": "\u20b913,500",
+    "price": "₹45,000",
     "badge": "Master Craft",
     "images": [
       "assets/images/product-31.webp",
@@ -696,8 +738,9 @@ const PRODUCTS = [
       "Precision chevron gold work transitioning into diamond botanical panels",
       "Tailored exclusively to individual body measurements",
       "Includes custom blouse fitting session",
-      "Estimated crafting timeframe: 3\u20134 weeks"
-    ]
+      "Estimated crafting timeframe: 3–4 weeks"
+    ],
+    "aliasIds": []
   },
   {
     "id": "prod-32",
@@ -718,7 +761,10 @@ const PRODUCTS = [
       "Fine hand-guided needlework on translucent silk organza",
       "Hand-knotted tassel finishing in custom dye shades",
       "Available as finished dupattas, stoles, or saree trims",
-      "Lead time: 3\u20134 weeks"
+      "Lead time: 3–4 weeks"
+    ],
+    "aliasIds": [
+      "prod-ft-9"
     ]
   },
   {
@@ -726,7 +772,7 @@ const PRODUCTS = [
     "name": "Roshni Crimson Red Zari Bridal Saree",
     "category": "ethnic-wear",
     "categoryName": "Ethnic Wear",
-    "price": "\u20b928,000",
+    "price": "₹28,000",
     "badge": "Archive Edit",
     "images": [
       "assets/images/product-33.webp",
@@ -740,7 +786,11 @@ const PRODUCTS = [
       "Full-length sleeves with detailed embroidered cuffs",
       "Deep knife-pleated lower ruffle for dramatic movement",
       "Private salon fitting session included at our flagship studio",
-      "Estimated crafting timeframe: 3\u20134 weeks"
+      "Estimated crafting timeframe: 3–4 weeks"
+    ],
+    "aliasIds": [
+      "prod-na-2",
+      "prod-ft-6"
     ]
   },
   {
@@ -748,7 +798,7 @@ const PRODUCTS = [
     "name": "Zarina Royal Blue Sequin Lehenga Set",
     "category": "occasion-wear",
     "categoryName": "Occasion Wear",
-    "price": "\u20b915,000",
+    "price": "₹16,500",
     "badge": "Legacy Edition",
     "images": [
       "assets/images/product-34.webp",
@@ -762,18 +812,165 @@ const PRODUCTS = [
       "Ideal for bridal ceremonies, receptions, and grand festive galas",
       "Multi-layered skirt hem finished with architectural embroidery",
       "Custom size tailoring and trial fitting included",
-      "Estimated crafting timeframe: 3\u20134 weeks"
+      "Estimated crafting timeframe: 3–4 weeks"
+    ],
+    "aliasIds": [
+      "prod-na-3",
+      "prod-ft-7"
+    ]
+  },
+  {
+    "id": "prod-bs-2",
+    "name": "Sienna Mustard Half-Zip & Olive Set",
+    "category": "casual-wear",
+    "categoryName": "Casual Wear",
+    "price": "₹2,999",
+    "badge": "Trending",
+    "images": [
+      "assets/images/collection-02.webp"
+    ],
+    "description": "Athleisure-luxe mustard half-zip top paired with tailored olive cargo joggers.",
+    "fabric": "Premium Cotton Fleece & Twill",
+    "work": "Tailored Athleisure Cut",
+    "details": [
+      "Comfort stretch cotton fabric",
+      "Functional half-zip neckline",
+      "Coordinated two-piece ensemble"
+    ],
+    "aliasIds": [
+      "prod-bs-2"
+    ]
+  },
+  {
+    "id": "prod-bs-3",
+    "name": "Emerald Tiered Zari Evening Gown",
+    "category": "occasion-wear",
+    "categoryName": "Occasion Wear",
+    "price": "₹16,500",
+    "badge": "Exclusive",
+    "images": [
+      "assets/images/collection-03.webp"
+    ],
+    "description": "Cascading emerald green silk-blend tiered evening gown with subtle zari borders.",
+    "fabric": "Silk Blend with Metallic Sheen",
+    "work": "Tiered Silhouette & Zari Trim",
+    "details": [
+      "Flowing tiered skirt construction",
+      "Subtle woven metallic highlights",
+      "Concealed side zipper"
+    ],
+    "aliasIds": [
+      "prod-bs-3"
+    ]
+  },
+  {
+    "id": "prod-bs-4",
+    "name": "Marina Indigo Floral Collared Co-ord",
+    "category": "casual-wear",
+    "categoryName": "Casual Wear",
+    "price": "₹3,499",
+    "badge": "Popular",
+    "images": [
+      "assets/images/collection-06.webp"
+    ],
+    "description": "Deep indigo floral print collared button-down shirt paired with flared palazzo pants.",
+    "fabric": "Breathable Modal Satin",
+    "work": "Artisanal Block-Inspired Print",
+    "details": [
+      "Soft-drape modal fabric",
+      "Structured collar with button placket",
+      "Elasticated back waistband"
+    ],
+    "aliasIds": [
+      "prod-bs-4"
+    ]
+  },
+  {
+    "id": "prod-bs-5",
+    "name": "Rajwada Antique Gold Royal Lehenga",
+    "category": "signature-series",
+    "categoryName": "Signature Series",
+    "price": "₹45,000",
+    "badge": "Signature",
+    "images": [
+      "assets/images/collection-04.webp"
+    ],
+    "description": "Opulent antique gold raw silk lehenga embellished with dense hand-embroidered heritage zardozi.",
+    "fabric": "Pure Raw Silk & Antique Zari",
+    "work": "Handcrafted Zardozi & Marodi Needlework",
+    "details": [
+      "Extensive flared lehenga skirt",
+      "Custom tailored choli blouse",
+      "Sheer organza dupatta with scalloped borders"
+    ],
+    "aliasIds": [
+      "prod-bs-5"
+    ]
+  },
+  {
+    "id": "prod-ft-1",
+    "name": "Champagne Tussar Silk Statement Trio",
+    "category": "signature-series",
+    "categoryName": "Signature Series",
+    "price": "₹22,500",
+    "badge": "Featured",
+    "images": [
+      "assets/images/collection-08.webp"
+    ],
+    "description": "Luminous champagne tussar silk structured tunic, flared palazzos, and woven stole.",
+    "fabric": "Pure Handloom Tussar Silk",
+    "work": "Zari Weave & Minimalist Tailoring",
+    "details": [
+      "Handspun tussar silk texture",
+      "Three-piece coordinated luxury set",
+      "Subtle gold weave accents"
+    ],
+    "aliasIds": [
+      "prod-ft-1"
+    ]
+  },
+  {
+    "id": "prod-ft-2",
+    "name": "Anvi Dusty Rose Hand-Block Kurta Set",
+    "category": "festive-collection",
+    "categoryName": "Festive Collection",
+    "price": "₹4,499",
+    "badge": "Festive",
+    "images": [
+      "assets/images/collection-05.webp"
+    ],
+    "description": "Dusty rose Chanderi silk straight kurta adorned with delicate hand-block floral motifs and matching pants.",
+    "fabric": "Chanderi Silk & Mulmul Lining",
+    "work": "Traditional Hand-Block Print with Gota Patti Trim",
+    "details": [
+      "Pure Chanderi silk drape",
+      "Soft breathable cotton lining",
+      "Coordinated chiffon dupatta included"
+    ],
+    "aliasIds": [
+      "prod-ft-2"
+    ]
+  },
+  {
+    "id": "prod-ft-4",
+    "name": "Panna Emerald Handloom Silk Saree",
+    "category": "ethnic-wear",
+    "categoryName": "Ethnic Wear",
+    "price": "₹18,500",
+    "badge": "Handloom",
+    "images": [
+      "assets/images/collection-07.webp"
+    ],
+    "description": "Lustrous emerald green handloom silk saree finished with intricate antique zari temple borders.",
+    "fabric": "Pure Handloom Mulberry Silk",
+    "work": "Traditional Zari Temple Border Weave",
+    "details": [
+      "Certified Silk Mark authentic handloom",
+      "Includes unstitched matching silk blouse piece",
+      "Heritage weave patterns"
+    ],
+    "aliasIds": [
+      "prod-ft-4"
     ]
   }
 ];
-
-// Attach to window object for universal script access
-if (typeof window !== 'undefined') {
-  window.PRODUCTS = PRODUCTS;
-  window.CATEGORIES = CATEGORIES;
-}
-
-// Support CommonJS if loaded in Node environment
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { CATEGORIES, PRODUCTS };
-}

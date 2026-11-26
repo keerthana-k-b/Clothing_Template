@@ -525,7 +525,7 @@
       const id = params.get('id');
 
       // Find matching product or fallback to the first item
-      activeProduct = PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
+      activeProduct = PRODUCTS.find(p => p.id === id || (p.aliasIds && p.aliasIds.includes(id))) || PRODUCTS[0];
 
       // Update page title & meta
       document.title = `${activeProduct.name} | Your Brand`;

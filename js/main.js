@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initReelsModal();
   initInstaCarousel();
   initCarouselAutoAdvance();
+  syncProductPrices();
 });
 
 /**
@@ -684,12 +685,20 @@ function initQuickViewModal() {
     currentQvIndex = allProductCards.indexOf(card);
     if (currentQvIndex === -1) currentQvIndex = 0;
 
-    const name = card.dataset.name || 'Signature Ensemble';
-    const category = card.dataset.category || 'Your Brand';
-    const price = card.dataset.price || 'Price on Request';
-    const img = card.dataset.img || '';
-    const badge = card.dataset.badge || 'Exclusive';
-    const desc = card.dataset.desc || 'Handcrafted contemporary apparel by Your Brand.';
+    // Single source of truth lookup from PRODUCTS
+    let prodObj = null;
+    if (typeof PRODUCTS !== 'undefined' && Array.isArray(PRODUCTS)) {
+      prodObj = PRODUCTS.find(p => p.id === productId || (p.aliasIds && p.aliasIds.includes(productId)))
+        || PRODUCTS.find(p => p.name === card.dataset.name)
+        || PRODUCTS.find(p => p.images && p.images.includes(card.dataset.img));
+    }
+
+    const name = (prodObj && prodObj.name) || card.dataset.name || 'Signature Ensemble';
+    const category = (prodObj && (prodObj.categoryName || prodObj.category)) || card.dataset.category || 'Your Brand';
+    const price = (prodObj && prodObj.price) || card.dataset.price || 'Price on Request';
+    const img = (prodObj && prodObj.images && prodObj.images[0]) || card.dataset.img || '';
+    const badge = (prodObj && prodObj.badge) || card.dataset.badge || 'Exclusive';
+    const desc = (prodObj && prodObj.description) || card.dataset.desc || 'Handcrafted contemporary apparel by Your Brand.';
 
     // Populate modal elements
     const imgEl = document.getElementById('qvImg');
@@ -1370,3 +1379,40 @@ function initCarouselAutoAdvance() {
 
 
 
+
+
+/**
+ * Synchronize all on-page product cards with js/products.js (Single Source of Truth)
+ */
+function syncProductPrices() {
+  if (typeof PRODUCTS === 'undefined' || !Array.isArray(PRODUCTS)) return;
+  const prodById = new Map();
+  const prodByImg = new Map();
+  const prodByName = new Map();
+  PRODUCTS.forEach(p => {
+    if (p.id) prodById.set(p.id, p);
+    if (p.name) prodByName.set(p.name, p);
+    if (Array.isArray(p.aliasIds)) {
+      p.aliasIds.forEach(aid => prodById.set(aid, p));
+    }
+    if (Array.isArray(p.images)) {
+      p.images.forEach(img => prodByImg.set(img, p));
+    }
+  });
+
+  document.querySelectorAll('.product-card').forEach(card => {
+    const p = prodById.get(card.dataset.productId)
+      || prodByImg.get(card.dataset.img)
+      || prodByName.get(card.dataset.name);
+    if (p && p.price) {
+      card.dataset.price = p.price;
+      const priceEl = card.querySelector('.product-price');
+      if (priceEl) priceEl.textContent = p.price;
+      const waLink = card.querySelector('.btn-product-enquire');
+      if (waLink) {
+        const msg = `Hello Your Brand, I am enquiring about the ${p.name} (${p.price}). Please share details.`;
+        waLink.href = `https://wa.me/919000000000?text=${encodeURIComponent(msg)}`;
+      }
+    }
+  });
+}
