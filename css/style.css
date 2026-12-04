@@ -4091,6 +4091,17 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateX(2px);
 }
 
+.footer-newsletter-msg {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--accent-light);
+}
+
+.footer-newsletter-msg[hidden] {
+  display: none;
+}
+
 /* 3. Giant Brand Wordmark Across the Bottom */
 .footer-wordmark-wrap {
   width: 100%;
@@ -7137,11 +7148,18 @@ body:has(.search-modal-overlay.open) .floating-whatsapp {
 
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   *, *::before, *::after {
+    animation: none !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .wa-pulse-ring {
+    display: none !important;
   }
   .reveal-on-scroll {
     opacity: 1 !important;

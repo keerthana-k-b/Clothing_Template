@@ -1,0 +1,31 @@
+{
+  "_comment": "Configuration file for make_client.py to generate a customized client build from Clothing_Template.",
+  "folder": "AuraBoutique_demo",
+  "_folder_doc": "Target directory under D:\\Clients and the name of the generated zip archive.",
+  "theme": "noir",
+  "_theme_doc": "Theme presets: noir, navy, maroon, olive, rose. Use 'classic' or omit to keep default template colors (#0F3B3A / #C9A24B).",
+  "colors": {
+    "primary": "#111111",
+    "accent": "#B8B2A7"
+  },
+  "_colors_doc": "Optional hex overrides for 'primary' and 'accent'. Lighter, darker, surface, and border shades are derived automatically in css/style.css.",
+  "image_pack": "western_casual",
+  "_image_pack_doc": "Optional image pack name located at D:\\Clothing_Packs\\<name>. Copies images into assets/images.",
+  "assets_folder": "D:\\Clients\\AuraBoutique_raw\\assets",
+  "_assets_folder_doc": "Optional directory of client-provided assets. Overrides matching filenames in assets/ (images, reels, etc.).",
+  "logo": "D:\\Clients\\AuraBoutique_raw\\logo.png",
+  "_logo_doc": "Optional path to a custom logo image. If omitted or not found, an automatic luxury monogram badge is generated from BRAND_NAME initials.",
+  "fields": {
+    "BRAND_NAME": "Aura Boutique",
+    "TAGLINE": "Contemporary Elegance & Ready-To-Wear Collections",
+    "ADDRESS": "45 MG Road, Indiranagar, Bengaluru, Karnataka 560038",
+    "EMAIL": "contact@auraboutique.in",
+    "PHONE_DISPLAY": "+91 98450 12345",
+    "PHONE_TEL": "+919845012345",
+    "WHATSAPP": "919845012345",
+    "INSTAGRAM_URL": "https://instagram.com/auraboutique",
+    "INSTAGRAM_HANDLE": "@auraboutique",
+    "MAP_URL": "https://maps.google.com/?q=MG+Road+Indiranagar+Bengaluru"
+  },
+  "_fields_doc": "Replacements for dummy placeholder text across all HTML, CSS, and JS files. Ensure all keys are supplied to avoid leftover warnings."
+}

@@ -24,7 +24,7 @@
   <meta name="theme-color" content="#0F3B3A">
 
   <!-- Master Stylesheet with cache buster -->
-  <link rel="stylesheet" href="css/style.css?v=7.0">
+  <link rel="stylesheet" href="css/style.css?v=7.3">
 </head>
 <body>
 
@@ -496,7 +496,7 @@
       <div class="footer-col-newsletter">
         <h3 class="footer-col-title">Stay in touch</h3>
         <p class="footer-desc">Subscribe to get new arrivals, offers and collection updates.</p>
-        <form class="footer-newsletter-pill-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to Your Brand.');">
+        <form class="footer-newsletter-pill-form">
           <div class="footer-newsletter-pill">
             <input aria-label="Email address" class="footer-newsletter-input" placeholder="Enter your email" required="" type="email"/>
             <button aria-label="Subscribe" class="footer-newsletter-arrow-btn" type="submit">
@@ -504,6 +504,7 @@
             </button>
           </div>
         </form>
+        <p class="footer-newsletter-msg" role="status" aria-live="polite" hidden></p>
       </div>
     </div>
 
@@ -532,7 +533,7 @@
   </aside>
 
   <!-- Client Script -->
-  <script src="js/main.js?v=7.0"></script>
+  <script src="js/main.js?v=7.3"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
@@ -585,7 +586,8 @@
           msgEl.textContent = `Thank you, ${name}! Your enquiry for ${eventType} on ${date} has been prepared and opened in WhatsApp. We will connect with you shortly.`;
         }
         banner.classList.add('active');
-        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const scrollBehavior = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        banner.scrollIntoView({ behavior: scrollBehavior, block: 'nearest' });
       }
     }
   </script>

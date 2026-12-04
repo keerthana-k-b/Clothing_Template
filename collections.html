@@ -22,7 +22,7 @@
   
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logo-badge.png">
   <meta name="theme-color" content="#0F3B3A">
-  <link rel="stylesheet" href="css/style.css?v=7.0">
+  <link rel="stylesheet" href="css/style.css?v=7.3">
 </head>
 <body>
 
@@ -431,7 +431,7 @@
       <div class="footer-col-newsletter">
         <h3 class="footer-col-title">Stay in touch</h3>
         <p class="footer-desc">Subscribe to get new arrivals, offers and collection updates.</p>
-        <form class="footer-newsletter-pill-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to Your Brand.');">
+        <form class="footer-newsletter-pill-form">
           <div class="footer-newsletter-pill">
             <input aria-label="Email address" class="footer-newsletter-input" placeholder="Enter your email" required="" type="email"/>
             <button aria-label="Subscribe" class="footer-newsletter-arrow-btn" type="submit">
@@ -439,6 +439,7 @@
             </button>
           </div>
         </form>
+        <p class="footer-newsletter-msg" role="status" aria-live="polite" hidden></p>
       </div>
     </div>
 
@@ -466,8 +467,8 @@
     </a>
   </aside>
 
-  <script src="js/products.js?v=7.0"></script>
-  <script src="js/main.js?v=7.0"></script>
+  <script src="js/products.js?v=7.3"></script>
+  <script src="js/main.js?v=7.3"></script>
   <script>
     let currentCategory = 'all';
     let currentSearch = '';

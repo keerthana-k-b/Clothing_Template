@@ -21,8 +21,31 @@ document.addEventListener('DOMContentLoaded', () => {
   initReelsModal();
   initInstaCarousel();
   initCarouselAutoAdvance();
+  initFooterNewsletter();
   syncProductPrices();
 });
+
+const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+function prefersReducedMotion() {
+  return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+}
+
+/**
+ * Footer Demo Newsletter Inline Message
+ */
+function initFooterNewsletter() {
+  document.querySelectorAll('.footer-newsletter-pill-form').forEach(form => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = form.parentElement ? form.parentElement.querySelector('.footer-newsletter-msg') : null;
+      if (msg) {
+        msg.textContent = 'Demo form: not connected';
+        msg.hidden = false;
+      }
+      form.reset();
+    });
+  });
+}
 
 /**
  * Desktop Dropdown Toggle Support
@@ -328,8 +351,6 @@ function initHeroSlideshow() {
   let autoplayTimer = null;
   const AUTOPLAY_INTERVAL = 5000;
 
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   const showSlide = (index) => {
     // Normalise index
     const totalSlides = desktopSlides.length;
@@ -375,7 +396,7 @@ function initHeroSlideshow() {
   };
 
   const startAutoplay = () => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion()) return;
     stopAutoplay();
     autoplayTimer = setInterval(nextSlide, AUTOPLAY_INTERVAL);
   };
@@ -491,7 +512,7 @@ function initProductTabs() {
           // Switching product tabs resets that carousel to the first card
           const carousel = panel.querySelector('.product-carousel');
           if (carousel) {
-            carousel.scrollTo({ left: 0, behavior: 'smooth' });
+            carousel.scrollTo({ left: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
           }
         } else {
           panel.classList.remove('active');
@@ -538,7 +559,7 @@ function initProductCarousel() {
 
     carousel.scrollBy({
       left: direction * scrollAmount,
-      behavior: 'smooth'
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth'
     });
   };
 
@@ -768,11 +789,11 @@ function initCelebrationsRow() {
   };
 
   prevBtn.addEventListener('click', () => {
-    track.scrollBy({ left: -getScrollDistance() * 2, behavior: 'smooth' });
+    track.scrollBy({ left: -getScrollDistance() * 2, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   });
 
   nextBtn.addEventListener('click', () => {
-    track.scrollBy({ left: getScrollDistance() * 2, behavior: 'smooth' });
+    track.scrollBy({ left: getScrollDistance() * 2, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   });
 }
 
@@ -886,9 +907,17 @@ function initScrollFadeUp() {
   const elements = document.querySelectorAll('.reveal-on-scroll');
   if (!elements.length) return;
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (prefersReducedMotion()) {
     elements.forEach(el => el.classList.add('is-revealed'));
     return;
+  }
+
+  if (reducedMotionQuery) {
+    reducedMotionQuery.addEventListener('change', (e) => {
+      if (e.matches) {
+        elements.forEach(el => el.classList.add('is-revealed'));
+      }
+    });
   }
 
   const observer = new IntersectionObserver((entries, obs) => {
@@ -929,11 +958,11 @@ function initReelsCarousel() {
   };
 
   prevBtn.addEventListener('click', () => {
-    carousel.scrollBy({ left: -getScrollDistance(), behavior: 'smooth' });
+    carousel.scrollBy({ left: -getScrollDistance(), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   });
 
   nextBtn.addEventListener('click', () => {
-    carousel.scrollBy({ left: getScrollDistance(), behavior: 'smooth' });
+    carousel.scrollBy({ left: getScrollDistance(), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   });
 
   const updateCenterCard = () => {
@@ -1130,7 +1159,7 @@ function initInstaCarousel() {
  * - Staggers start times.
  */
 function initCarouselAutoAdvance() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (prefersReducedMotion()) {
     return; // No autoplay if reduced motion preferred
   }
 
@@ -1207,6 +1236,7 @@ function initCarouselAutoAdvance() {
     });
 
     setInterval(() => {
+      if (prefersReducedMotion()) return;
       if (document.hidden) return;
       if (!isIntersecting) return;
       if (isHovered || isFocused || isInteracting) return;
@@ -1338,8 +1368,9 @@ function initCarouselAutoAdvance() {
 
     const startTimer = () => {
       stopTimer();
+      if (prefersReducedMotion()) return;
       cardTimer = setInterval(() => {
-        if (!isHovered && !document.hidden && !isAnyOverlayOpen()) {
+        if (!prefersReducedMotion() && !isHovered && !document.hidden && !isAnyOverlayOpen()) {
           rotateCards();
         }
       }, 3500);
